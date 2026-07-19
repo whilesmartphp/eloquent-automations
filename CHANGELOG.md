@@ -1,0 +1,11 @@
+## [1.0.0] - 2026-07-19
+- Owner-scoped automations with an optional polymorphic subject, gate conditions, draft/active/paused status and versioning
+- Multi-step flow graph (action, wait, branch, delay steps) authored as a graph or an actions shorthand
+- Runs that carry payload and accumulated state, pausing at waits and delays and resuming on an event or a timer
+- Dispatcher that starts runs for matching rules on a fired trigger and resumes runs already waiting on an event
+- Action steps executed and recorded through eloquent-agent-actions, inline by default or handed to its scheduler when marked async
+- Runs freeze their step graph at start, so editing a rule never disturbs a run already in flight
+- Condition matcher with equality, comparison, membership, containment and existence operators
+- Trigger registry describing the event sources a host exposes to rule authors
+- Timer sweep command that resumes runs whose delay or wait timeout has elapsed
+- Read-only run audit endpoints, and automation-triggered, run-completed and run-failed events for the host to bridge
